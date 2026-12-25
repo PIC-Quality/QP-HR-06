@@ -227,7 +227,11 @@
       padding: 7px 6px;
       text-align: left;
     }
-    .history-table th { background: var(--primary-soft); color: var(--primary); }
+    .history-table th { background: var(--primary-soft); color: var(--primary); }.history-table th { background: var(--primary-soft); color: var(--primary); }
+.history-table th,
+.history-table td {
+  white-space: nowrap;
+}
 
     .badge {
       display: inline-block;
@@ -1010,44 +1014,68 @@ document.getElementById('thAttempt').textContent = t.thAttempt;
       renderHistory(rows);
     }
 
-    function renderHistory(rows = []) {
-      const t = I18N[currentLang];
-      const tbody = document.getElementById('histBody');
-      const summary = document.getElementById('histSummary');
+    function formatCleanTimestamp_(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return '-';
+  // ตัดส่วน GMT+xxxx (...) หรือ (เวลาอินโดจีน) ออก
+  let cleaned = s.replace(/\s*GMT[+-]\d{4}.*$/i, '').replace(/\s*\([^)]*\)\s*$/g, '').trim();
 
-      const empId = document.getElementById('empId')?.value.trim() || candidate.employeeId || '';
-      const name = document.getElementById('empName')?.value.trim() || candidate.name || '';
-      const dept = getDepartmentValue() || candidate.department || '';
+  // ถ้าเป็นรูปแบบ Date string เช่น "Fri Dec 25 2026 11:07:37" ให้แปลงเป็น DD/MM/BBBB HH:mm:ss
+  const m = cleaned.match(/^[A-Za-z]{3}\s+([A-Za-z]{3})\s+(\d{1,2})\s+(\d{4})\s+(\d{2}:\d{2}:\d{2})$/);
+  if (m) {
+    const months = {
+      Jan: '01', Feb: '02', Mar: '03', Apr: '04', May: '05', Jun: '06',
+      Jul: '07', Aug: '08', Sep: '09', Oct: '10', Nov: '11', Dec: '12'
+    };
+    const mm = months[m[1]] || '01';
+    const dd = String(m[2]).padStart(2, '0');
+    const yyyyBE = Number(m[3]) + 543;
+    return `${dd}/${mm}/${yyyyBE} ${m[4]}`;
+  }
+  return cleaned || '-';
+}
 
-      const filtered = filterHistoryForUser_(rows, { employeeId: empId, name, department: dept });
-      const whoText = (empId || name) ? ` (${name || '-'} / ${empId || '-'})` : '';
+function renderHistory(rows = []) {
+  const t = I18N[currentLang];
+  const tbody = document.getElementById('histBody');
+  const summary = document.getElementById('histSummary');
 
-      summary.textContent = currentLang === 'th'
-        ? `จำนวนครั้งที่ส่งเดิม${whoText}: ${filtered.length} ครั้ง`
-        : `Previous attempts${whoText}: ${filtered.length}`;
+  const empId = document.getElementById('empId')?.value.trim() || candidate.employeeId || '';
+  const name = document.getElementById('empName')?.value.trim() || candidate.name || '';
+  const dept = getDepartmentValue() || candidate.department || '';
 
-      if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="4" style="color:var(--muted);">${
-          currentLang === 'th' ? 'ยังไม่มีประวัติการทำข้อสอบของผู้สอบรายนี้' : 'No attempt history for this examinee'
-        }</td></tr>`;
-        return;
-      }
+  const filtered = filterHistoryForUser_(rows, { employeeId: empId, name, department: dept });
 
-      tbody.innerHTML = filtered.slice(0, 8).map((r, idx) => {
-        const scoreText = String(r.score || '0/10');
-        const { ratio } = parseScoreRatioClient_(scoreText);
-        const passed = ratio >= 0.8;
-        const attemptNo = r.attempt || (filtered.length - idx);
-        const personName = r.name || name || '-';
+  if (summary) {
+    summary.textContent = '';
+    summary.classList.add('hidden');
+  }
 
-        return `<tr>
-          <td>${r.timestamp || '-'}</td>
-          <td>${personName} (#${attemptNo})</td>
-          <td>${scoreText}</td>
-          <td><span class="badge ${passed ? 'badge-pass' : 'badge-fail'}">${passed ? t.passText : t.failText}</span></td>
-        </tr>`;
-      }).join('');
-    }
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);">${
+      currentLang === 'th' ? 'ยังไม่มีประวัติการทำข้อสอบของผู้สอบรายนี้' : 'No attempt history for this examinee'
+    }</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtered.slice(0, 8).map((r, idx) => {
+    const scoreText = String(r.score || '0/10');
+    const { ratio } = parseScoreRatioClient_(scoreText);
+    const passed = ratio >= 0.8;
+    const attemptNo = r.attempt || (filtered.length - idx);
+    const personName = String(r.name || name || '-').trim();
+    const timeText = formatCleanTimestamp_(r.timestamp);
+    const attemptLabel = currentLang === 'th' ? `ครั้งที่ ${attemptNo}` : `#${attemptNo}`;
+
+    return `<tr>
+      <td>${timeText}</td>
+      <td>${personName} (#${attemptNo})</td>
+      <td>${scoreText}</td>
+      <td><span class="badge ${passed ? 'badge-pass' : 'badge-fail'}">${passed ? t.passText : t.failText}</span></td>
+      <td>${attemptLabel}</td>
+    </tr>`;
+  }).join('');
+}
 
     function validateCandidate() {
       const empId = document.getElementById('empId').value.trim();
