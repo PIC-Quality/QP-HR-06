@@ -7,6 +7,9 @@
 <link rel="icon" type="image/png" sizes="32x32" href="./icon-192.png?v=3">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=3">
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-192.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-192.png?v=3" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#153B68" />
   <style>
     :root {
       --primary: #153B68;
@@ -1348,6 +1351,11 @@ function renderHistory(rows = []) {
     // Init
     applyI18n();
     renderHistory([]);
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((err) => console.warn(err));
+      });
+    }
   </script>
 </body>
-</html>
+
