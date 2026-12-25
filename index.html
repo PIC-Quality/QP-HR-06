@@ -708,7 +708,7 @@
       );
     }
 
-    async function refreshHistory() {
+    async function refreshHistory({ timeoutMs = 3500 } = {}) {
       const empId = document.getElementById('empId').value.trim();
       const name = document.getElementById('empName').value.trim();
       const dept = getDepartmentValue();
@@ -716,15 +716,19 @@
 
       let rows = filterHistoryForUser_(getLocalHistory(), userInfo);
       if (APPS_SCRIPT_URL && !APPS_SCRIPT_URL.startsWith('REPLACE_') && (empId || name || dept)) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
         try {
           const url = `${APPS_SCRIPT_URL}?action=stats&employeeId=${encodeURIComponent(empId)}&name=${encodeURIComponent(name)}&department=${encodeURIComponent(dept)}`;
-          const res = await fetch(url);
+          const res = await fetch(url, { signal: controller.signal });
           const data = await res.json();
           if (data && data.ok && Array.isArray(data.history)) {
             rows = filterHistoryForUser_(data.history, userInfo);
           }
         } catch (err) {
           console.warn('Stats fetch fallback to local:', err);
+        } finally {
+          clearTimeout(timer);
         }
       }
       lastHistoryRows = rows;
@@ -789,11 +793,15 @@
       return { employeeId: empId, name, department: dept };
     }
 
-    async function startExam() {
+    function startExam() {
       const info = validateCandidate();
       if (!info) return;
-      candidate = { ...info, attemptCount: candidate.attemptCount || 0 };
-      await refreshHistory();
+
+      const localRows = filterHistoryForUser_(getLocalHistory(), info);
+      candidate = { ...info, attemptCount: localRows.length };
+      lastHistoryRows = localRows;
+      renderHistory(localRows);
+
       submittedResult = null;
       autoEmailSent = false;
       document.getElementById('summarySection').classList.add('hidden');
@@ -801,7 +809,11 @@
       document.getElementById('examPage').classList.remove('hidden');
       renderQuestions();
       updateQuizHeader();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'auto' });
+
+      refreshHistory({ timeoutMs: 3500 }).then(() => {
+        if (!submittedResult) updateQuizHeader();
+      });
     }
 
     function backToRegister() {
@@ -893,7 +905,6 @@
         attempt: attemptNo
       };
 
-      // อัปเดตหน้าจอและแจ้งเตือนทันที (ไม่ต้องรอ Network)
       saveLocalHistory(newEntry);
       candidate.attemptCount = attemptNo;
       lastHistoryRows = [newEntry, ...lastHistoryRows];
@@ -909,7 +920,6 @@
       showToast(t.emailSent);
       submitBtn.disabled = false;
 
-      // ส่งบันทึก + อีเมลในคำขอเดียวเบื้องหลัง
       if (APPS_SCRIPT_URL && !APPS_SCRIPT_URL.startsWith('REPLACE_')) {
         const summaryText = document.getElementById('summaryText').value || '';
         autoEmailSent = true;
@@ -1021,7 +1031,7 @@
       document.querySelectorAll('input[type="radio"]').forEach(el => { el.checked = false; });
       renderQuestions();
       updateQuizHeader();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'auto' });
     }
 
     // Init
