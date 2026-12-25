@@ -4,16 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QP-HR-06 | Phuket International Clinic</title>
-<link rel="icon" type="image/png" sizes="32x32" href="./icon-192.png?v=3">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=3">
-<link rel="apple-touch-icon" sizes="180x180" href="./icon-192.png?v=3">
-  <link rel="apple-touch-icon" sizes="180x180" href="./icon-192.png?v=3" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icon-192.png?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-192.png?v=3">
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#153B68" />
   <style>
     :root {
       --primary: #153B68;
-      --primary-dark: #0e2847;
+      --primary-dark: #153B68;
       --primary-soft: #eaf1f8;
       --accent: #0d9488;
       --bg: #f3f7fb;
@@ -29,8 +28,12 @@
 
     * { box-sizing: border-box; }
 
+    html, body { overflow-x: hidden; }
+
     body {
       margin: 0;
+      display: flex;
+      flex-direction: column;
       font-family: "Noto Sans Thai", "Inter", system-ui, -apple-system, sans-serif;
       color: var(--text);
       background:
@@ -39,13 +42,14 @@
         linear-gradient(180deg, #eef4f9 0%, var(--bg) 100%);
       min-height: 100vh;
     }
-/* จัดกลางเฉพาะคอลัมน์ที่ 5 (ครั้งที่) ของตารางประวัติ */
-table:has(#histBody) th:nth-child(5),
-#histBody td:nth-child(5) {
-  text-align: center !important;
-  white-space: nowrap;
-}
-    
+
+    /* จัดกลางเฉพาะคอลัมน์ที่ 5 (ครั้งที่) ของตารางประวัติ */
+    table:has(#histBody) th:nth-child(5),
+    #histBody td:nth-child(5) {
+      text-align: center !important;
+      white-space: nowrap;
+    }
+
     /* Top Bar */
     .topbar {
       position: sticky;
@@ -60,38 +64,13 @@ table:has(#histBody) th:nth-child(5),
       gap: 12px;
       box-shadow: 0 4px 16px rgba(21, 59, 104, 0.22);
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-    .brand-logo {
-      height: 40px;
-      width: auto;
-      object-fit: contain;
-      background: transparent;
-      flex-shrink: 0;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-logo { height: 40px; width: auto; object-fit: contain; background: transparent; flex-shrink: 0; }
     .brand-titles { line-height: 1.2; }
     .brand-en { font-weight: 700; font-size: 0.95rem; letter-spacing: 0.04em; }
     .brand-th { font-size: 0.82rem; opacity: 0.92; }
 
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-    .doc-pill {
-      font-size: 0.78rem;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      padding: 5px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
     .lang-toggle {
       display: inline-flex;
       border-radius: 999px;
@@ -107,19 +86,12 @@ table:has(#histBody) th:nth-child(5),
       background: transparent;
       color: #fff;
     }
-    .lang-toggle button.active {
-      background: #fff;
-      color: var(--primary);
-    }
+    .lang-toggle button.active { background: #fff; color: var(--primary); }
 
-    .container {
-      max-width: 1120px;
-      margin: 22px auto 40px;
-      padding: 0 16px;
-    }
+    .container { flex: 1 0 auto; width: 100%; max-width: 1120px; margin: 22px auto 40px; padding: 0 16px; }
 
     .hero-header {
-      background: linear-gradient(120deg, var(--primary) 0%, #1e4f8a 100%);
+      background: var(--primary);
       color: #fff;
       border-radius: 16px;
       padding: 20px 24px;
@@ -130,18 +102,10 @@ table:has(#histBody) th:nth-child(5),
       gap: 16px;
       flex-wrap: wrap;
     }
-    .hero-header h1 { margin: 0 0 4px; font-size: 1.35rem; }
-    .hero-header p { margin: 0; opacity: 0.9; font-size: 0.92rem; }
+    .hero-header h1 { margin: 0; font-size: 1.35rem; }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 18px;
-      align-items: start;
-    }
-    @media (max-width: 900px) {
-      .grid-2 { grid-template-columns: 1fr; }
-    }
+    .grid-2 { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; align-items: start; }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
 
     .card {
       background: var(--card);
@@ -151,14 +115,7 @@ table:has(#histBody) th:nth-child(5),
       box-shadow: 0 6px 24px rgba(21, 59, 104, 0.06);
       margin-bottom: 16px;
     }
-    .card h2 {
-      margin: 0 0 14px;
-      font-size: 1.06rem;
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .card h2 { margin: 0 0 14px; font-size: 1.06rem; color: var(--primary); display: flex; align-items: center; gap: 8px; }
 
     .form-group { margin-bottom: 12px; }
     label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 5px; }
@@ -178,26 +135,10 @@ table:has(#histBody) th:nth-child(5),
       box-shadow: 0 0 0 3px rgba(21, 59, 104, 0.12);
     }
 
-    .meta-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-    }
-    .meta-table td {
-      padding: 7px 8px;
-      border-bottom: 1px solid #e2e8f0;
-      vertical-align: top;
-    }
-    .meta-table td:first-child {
-      font-weight: 600;
-      color: var(--primary);
-      width: 42%;
-    }
-.meta-table td:last-child {
-  text-align: right;
-  white-space: nowrap;
-  padding-left: 12px;
-}
+    .meta-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .meta-table td { padding: 7px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    .meta-table td:first-child { font-weight: 600; color: var(--primary); width: 42%; }
+    .meta-table td:last-child { text-align: right; white-space: nowrap; padding-left: 12px; }
 
     .signatories {
       display: grid;
@@ -221,43 +162,33 @@ table:has(#histBody) th:nth-child(5),
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
       transition: transform 0.08s ease, opacity 0.15s ease;
     }
-    .btn:active { transform: scale(0.99); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn:active:not(:disabled) { transform: scale(0.99); }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-accent { background: var(--accent); color: #fff; }
     .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
     .btn-muted { background: #e2e8f0; color: #1e293b; }
 
-    .history-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.83rem;
-      margin-top: 8px;
+    .summary-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
     }
-    .history-table th, .history-table td {
-      border-bottom: 1px solid #e2e8f0;
-      padding: 7px 6px;
-      text-align: left;
-    }
-    .history-table th { background: var(--primary-soft); color: var(--primary); }.history-table th { background: var(--primary-soft); color: var(--primary); }
-.history-table th,
-.history-table td {
-  white-space: nowrap;
-}
 
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-    }
+    .history-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; margin-top: 8px; }
+    .history-table th, .history-table td { border-bottom: 1px solid #e2e8f0; padding: 7px 6px; text-align: left; white-space: nowrap; }
+    .history-table th { background: var(--primary-soft); color: var(--primary); }
+
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
     .badge-pass { background: var(--pass-bg); color: var(--pass); }
     .badge-fail { background: var(--fail-bg); color: var(--fail); }
 
-    /* Quiz Header Strip */
     .quiz-strip {
       background: #fff;
       border: 1px solid #cbd5e1;
@@ -272,81 +203,23 @@ table:has(#histBody) th:nth-child(5),
       margin-bottom: 16px;
     }
 
-    .q-card {
-      background: #fff;
-      border: 1px solid #dbe5f0;
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 14px;
-    }
-    .q-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
-    }
+    .q-card { background: #fff; border: 1px solid #dbe5f0; border-radius: 14px; padding: 18px; margin-bottom: 14px; }
+    .q-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
     .q-cat { font-size: 0.85rem; font-weight: 700; color: var(--primary); }
-    .q-status {
-      font-size: 0.78rem;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: #f1f5f9;
-      color: var(--muted);
-      font-weight: 600;
-    }
+    .q-status { font-size: 0.78rem; padding: 3px 9px; border-radius: 999px; background: #f1f5f9; color: var(--muted); font-weight: 600; }
     .q-status.done { background: var(--pass-bg); color: var(--pass); }
     .q-title { font-size: 1rem; font-weight: 600; margin-bottom: 10px; }
 
-    .choice {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 10px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      margin-bottom: 8px;
-      cursor: pointer;
-    }
+    .choice { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; margin-bottom: 8px; cursor: pointer; }
     .choice input { width: auto; margin-top: 3px; }
     .choice.correct-choice { border-color: var(--pass); background: #f0fdf4; }
     .choice.wrong-choice { border-color: var(--fail); background: #fef2f2; }
 
-    .explanation {
-      margin-top: 10px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: var(--primary-soft);
-      border-left: 4px solid var(--primary);
-      font-size: 0.88rem;
-    }
+    .explanation { margin-top: 10px; padding: 12px 14px; border-radius: 10px; background: var(--primary-soft); border-left: 4px solid var(--primary); font-size: 0.88rem; }
+    .nav-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin: 18px 0; }
 
-    .nav-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin: 18px 0;
-    }
-
-    /* Summary Box (Printable 1-page) */
-    .summary-frame {
-      border: 2px solid var(--primary);
-      border-radius: 14px;
-      padding: 18px 20px;
-      background: #fff;
-    }
-    .summary-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1.5px solid var(--primary);
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-      gap: 10px;
-    }
+    .summary-frame { width: 100%; border: 2px solid var(--primary); border-radius: 14px; padding: 18px 20px; background: #fff; }
+    .summary-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1.5px solid var(--primary); padding-bottom: 10px; margin-bottom: 12px; gap: 10px; }
     .summary-editor {
       width: 100%;
       min-height: 340px;
@@ -360,24 +233,38 @@ table:has(#histBody) th:nth-child(5),
       background: #f8fafc;
       resize: vertical;
     }
-    .summary-print-only {
-      display: none;
-      white-space: pre-wrap;
-      font-family: "Noto Sans Thai", monospace;
-      font-size: 0.78rem;
-      line-height: 1.32;
-      margin: 0;
-      color: #0f172a;
+    .summary-print-only { display: none; white-space: pre-wrap; font-family: "Noto Sans Thai", monospace; font-size: 0.78rem; line-height: 1.32; margin: 0; color: #0f172a; }
+
+    .toast-banner {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 60;
+      max-width: min(420px, calc(100vw - 32px));
+      padding: 16px 24px;
+      border-radius: 14px;
+      background: #ffffff;
+      color: var(--primary);
+      font-size: 0.96rem;
+      font-weight: 700;
+      text-align: center;
+      border: 0;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.22);
     }
+    .toast-banner.error { color: #b91c1c; }
 
     .footer {
+      flex-shrink: 0;
+      width: 100%;
       margin-top: 28px;
       padding: 14px 20px;
-      background: var(--primary-dark);
-      color: #e2e8f0;
-      border-radius: 12px;
+      background: var(--primary);
+      color: #ffffff;
+      border-radius: 0;
       display: flex;
       justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
       gap: 8px;
       font-size: 0.82rem;
@@ -385,31 +272,24 @@ table:has(#histBody) th:nth-child(5),
 
     .hidden { display: none !important; }
 
+    @page { margin: 10mm; }
+
     @media print {
-      body { background: #fff !important; }
-      .topbar, .hero-header, .quiz-strip, #quizSection, .nav-bar, .no-print, .footer, .summary-editor {
+      html, body { overflow: visible !important; width: 100% !important; margin: 0 !important; padding: 0 !important; background: #fff !important; }
+      .topbar, .hero-header, .quiz-strip, #quizSection, .nav-bar, .no-print, .footer, .summary-editor, .toast-banner {
         display: none !important;
       }
-      .container { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
-      #summarySection { display: block !important; margin: 0 !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
-      .summary-frame {
-        border: 1.5px solid #153B68 !important;
-        padding: 12px 16px !important;
-        page-break-inside: avoid;
-      }
-      .summary-print-only { display: block !important; }
+      .container { margin: 0 !important; padding: 0 !important; max-width: 100% !important; width: 100% !important; }
+      #summarySection { display: block !important; margin: 0 !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; width: 100% !important; }
+      .summary-frame { width: 100% !important; max-width: 100% !important; margin: 0 !important; border: 1.5px solid #153B68 !important; padding: 14px 16px !important; page-break-inside: avoid; }
+      .summary-print-only { display: block !important; width: 100% !important; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <img
-        class="brand-logo"
-        src="https://lh3.googleusercontent.com/d/1GVkIAsJNk9JGtnwBxDTcbZWGFVdVjU5P"
-        alt="Phuket International Clinic Logo"
-        onerror="this.replaceWith(createFallbackLogo())"
-      />
+      <img class="brand-logo" src="https://lh3.googleusercontent.com/d/1GVkIAsJNk9JGtnwBxDTcbZWGFVdVjU5P" alt="Phuket International Clinic Logo" onerror="this.replaceWith(createFallbackLogo())" />
       <div class="brand-titles">
         <div class="brand-en">PHUKET INTERNATIONAL</div>
         <div class="brand-th">ภูเก็ตอินเตอร์เนชั่นแนล คลินิก</div>
@@ -427,7 +307,6 @@ table:has(#histBody) th:nth-child(5),
     <section class="hero-header">
       <div>
         <h1 id="heroTitle"></h1>
-        <p id="heroSubtitle"></p>
       </div>
       <div style="text-align:right; font-size:0.85rem;">
         <div id="passRuleBadge"></div>
@@ -437,7 +316,6 @@ table:has(#histBody) th:nth-child(5),
     <!-- PAGE 1: REGISTER -->
     <section id="registerPage">
       <div class="grid-2">
-        <!-- Left: Registration Form -->
         <div class="card">
           <h2 id="regHeading"></h2>
           <div class="form-group">
@@ -450,27 +328,7 @@ table:has(#histBody) th:nth-child(5),
           </div>
           <div class="form-group">
             <label for="empDept"><span id="lblEmpDept"></span> <span class="req">*</span></label>
-            <select id="empDept" onchange="toggleOtherDept()">
-              <option value="">-- เลือกแผนก / Select Department --</option>
-              <option value="แผนกผู้บริหาร (Management & Strategy)">แผนกผู้บริหาร (Management & Strategy)</option>
-              <option value="แผนกทรัพยากรบุคคล (Human Resources)">แผนกทรัพยากรบุคคล (Human Resources)</option>
-              <option value="แผนกบริหารการประกันคุณภาพ (Quality Assurance Management)">แผนกบริหารการประกันคุณภาพ (Quality Assurance Management)</option>
-              <option value="แผนกแพทย์ (Medical Doctor Department)">แผนกแพทย์ (Medical Doctor Department)</option>
-              <option value="แผนกพยาบาลและผู้ช่วยพยาบาล (Nursing Department)">แผนกพยาบาลและผู้ช่วยพยาบาล (Nursing Department)</option>
-              <option value="แผนกต้อนรับส่วนหน้า (Front Desk Operations)">แผนกต้อนรับส่วนหน้า (Front Desk Operations)</option>
-              <option value="แผนกเวชระเบียน (Health Information Management)">แผนกเวชระเบียน (Health Information Management)</option>
-              <option value="แผนกแคชเชียร์ (Cashier/Patient Accounts)">แผนกแคชเชียร์ (Cashier/Patient Accounts)</option>
-              <option value="แผนกบัญชี (Accounting)">แผนกบัญชี (Accounting)</option>
-              <option value="แผนกประกัน (Insurance Operations)">แผนกประกัน (Insurance Operations)</option>
-              <option value="แผนกขายและการตลาด (Sales, PR, Marketing & CRM)">แผนกขายและการตลาด (Sales, PR, Marketing & CRM)</option>
-              <option value="แผนกยาและเวชภัณฑ์ (Medication & Medical Supplies Management)">แผนกยาและเวชภัณฑ์ (Medication & Medical Supplies Management)</option>
-              <option value="แผนกห้องปฏิบัติการ (Laboratory)">แผนกห้องปฏิบัติการ (Laboratory)</option>
-              <option value="แผนกรังสีวิทยา (Radiology Department)">แผนกรังสีวิทยา (Radiology Department)</option>
-              <option value="แผนกทำความสะอาด (Housekeeping)">แผนกทำความสะอาด (Housekeeping)</option>
-              <option value="แผนกยานพาหนะ (Transportation)">แผนกยานพาหนะ (Transportation)</option>
-              <option value="แผนกช่าง (Maintenance)">แผนกช่าง (Maintenance)</option>
-              <option value="__OTHER__">อื่นๆ / Other</option>
-            </select>
+            <select id="empDept" onchange="toggleOtherDept()"></select>
           </div>
           <div class="form-group hidden" id="otherDeptWrap">
             <label for="otherDept"><span id="lblOtherDept"></span> <span class="req">*</span></label>
@@ -484,7 +342,6 @@ table:has(#histBody) th:nth-child(5),
           <p id="regError" style="color:#dc2626; font-size:0.86rem; margin:10px 0 0;"></p>
         </div>
 
-        <!-- Right: Document Reference + Attempt History -->
         <div>
           <div class="card">
             <h2 id="refHeading"></h2>
@@ -498,21 +355,9 @@ table:has(#histBody) th:nth-child(5),
             </table>
 
             <div class="signatories">
-              <div>
-                <strong id="sigIssuerLbl"></strong>
-                <div>นางสาวปิยนุช ขะเดไดหวง</div>
-                <div>เจ้าหน้าที่ทรัพยากรบุคคลอาวุโส</div>
-              </div>
-              <div>
-                <strong id="sigCheckerLbl"></strong>
-                <div>นายศรายุทธ คหาปนะ</div>
-                <div>ผู้จัดการแผนและกลยุทธ์</div>
-              </div>
-              <div>
-                <strong id="sigApproverLbl"></strong>
-                <div>นายแพทย์อศเรศ บ่อนา</div>
-                <div>ผู้อำนวยการคลินิกภูเก็ตอินเตอร์เนชั่นแนล</div>
-              </div>
+              <div><strong id="sigIssuerLbl"></strong><div>นางสาวปิยนุช ขะเดไดหวง</div><div>เจ้าหน้าที่ทรัพยากรบุคคลอาวุโส</div></div>
+              <div><strong id="sigCheckerLbl"></strong><div>นายศรายุทธ คหาปนะ</div><div>ผู้จัดการแผนและกลยุทธ์</div></div>
+              <div><strong id="sigApproverLbl"></strong><div>นายแพทย์อศเรศ บ่อนา</div><div>ผู้อำนวยการคลินิกภูเก็ตอินเตอร์เนชั่นแนล</div></div>
             </div>
           </div>
 
@@ -522,14 +367,13 @@ table:has(#histBody) th:nth-child(5),
             <div style="overflow-x:auto;">
               <table class="history-table">
                 <thead>
-  <tr>
-    <th id="thTime"></th>
-    <th id="thExaminee"></th>
-    <th id="thScore"></th>
-    <th id="thStatus"></th>
-    <th id="thAttempt"></th>
-  </tr>
-</thead>
+                  <tr>
+                    <th id="thTime"></th>
+                    <th id="thExaminee"></th>
+                    <th id="thScore"></th>
+                    <th id="thStatus"></th>
+                    <th id="thAttempt"></th>
+                  </tr>
                 </thead>
                 <tbody id="histBody"></tbody>
               </table>
@@ -552,8 +396,7 @@ table:has(#histBody) th:nth-child(5),
       <div id="quizSection"></div>
 
       <div id="summarySection" class="hidden card">
-        <div class="no-print" style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
-          <button class="btn btn-accent" id="btnSendHtmlEmail" onclick="sendEmailViaSystem()"></button>
+        <div class="summary-actions no-print">
           <button class="btn btn-outline" id="btnCopySummary" onclick="copySummary()"></button>
           <button class="btn btn-primary" id="btnPrintPdf" onclick="window.print()"></button>
           <button class="btn btn-muted" id="btnRetake" onclick="retakeExam()"></button>
@@ -562,12 +405,7 @@ table:has(#histBody) th:nth-child(5),
         <div class="summary-frame">
           <div class="summary-head">
             <div class="brand" style="color:var(--primary);">
-              <img
-                class="brand-logo"
-                src="https://lh3.googleusercontent.com/d/1GVkIAsJNk9JGtnwBxDTcbZWGFVdVjU5P"
-                alt="Logo"
-                onerror="this.replaceWith(createFallbackLogo())"
-              />
+              <img class="brand-logo" src="https://lh3.googleusercontent.com/d/1GVkIAsJNk9JGtnwBxDTcbZWGFVdVjU5P" alt="Logo" onerror="this.replaceWith(createFallbackLogo())" />
               <div>
                 <div style="font-weight:800; font-size:0.92rem;">PHUKET INTERNATIONAL</div>
                 <div style="font-size:0.78rem;">ภูเก็ตอินเตอร์เนชั่นแนล คลินิก</div>
@@ -588,34 +426,59 @@ table:has(#histBody) th:nth-child(5),
         </div>
       </div>
     </section>
-
-    <footer class="footer">
-      <div>QP-HR-06 REV.00 / Effective: 11/12/2569</div>
-      <div>PHUKET INTERNATIONAL ภูเก็ตอินเตอร์เนชั่นแนล คลินิก</div>
-    </footer>
   </main>
 
+  <footer class="footer">
+    <div>QP-HR-06 REV.00 / Effective: 11/12/2569</div>
+    <div>PHUKET INTERNATIONAL ภูเก็ตอินเตอร์เนชั่นแนล คลินิก</div>
+  </footer>
+
+  <div id="toastBanner" class="toast-banner hidden" role="status" aria-live="polite"></div>
+
   <script>
-    // ใส่ URL ของ Google Apps Script Web App ที่ Deploy แล้วตรงนี้
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwOIJU59jPpzQ_AKQag2vbKN9icVq5Y-kqyJCdakh9GT4Y03Fs6DSizj_OHbMgYLSpMjA/exec';
     const DOC_CODE = 'QP-HR-06 Rev.00';
     const TARGET_EMAIL = 'quality@phuketinter.com';
     const STORAGE_KEY = 'PIC_QP_HR_06_HISTORY_V1';
 
+    const DEPARTMENTS = [
+      { value: 'mgmt', th: 'แผนกผู้บริหาร', en: 'Management & Strategy' },
+      { value: 'hr', th: 'แผนกทรัพยากรบุคคล', en: 'Human Resources' },
+      { value: 'qa', th: 'แผนกบริหารการประกันคุณภาพ', en: 'Quality Assurance Management' },
+      { value: 'doctor', th: 'แผนกแพทย์', en: 'Medical Doctor Department' },
+      { value: 'nursing', th: 'แผนกพยาบาลและผู้ช่วยพยาบาล', en: 'Nursing Department' },
+      { value: 'frontdesk', th: 'แผนกต้อนรับส่วนหน้า', en: 'Front Desk Operations' },
+      { value: 'him', th: 'แผนกเวชระเบียน', en: 'Health Information Management' },
+      { value: 'cashier', th: 'แผนกแคชเชียร์', en: 'Cashier / Patient Accounts' },
+      { value: 'accounting', th: 'แผนกบัญชี', en: 'Accounting' },
+      { value: 'insurance', th: 'แผนกประกัน', en: 'Insurance Operations' },
+      { value: 'sales', th: 'แผนกขายและการตลาด', en: 'Sales, PR, Marketing & CRM' },
+      { value: 'pharmacy', th: 'แผนกยาและเวชภัณฑ์', en: 'Medication & Medical Supplies Management' },
+      { value: 'lab', th: 'แผนกห้องปฏิบัติการ', en: 'Laboratory' },
+      { value: 'radiology', th: 'แผนกรังสีวิทยา', en: 'Radiology Department' },
+      { value: 'housekeeping', th: 'แผนกทำความสะอาด', en: 'Housekeeping' },
+      { value: 'transport', th: 'แผนกยานพาหนะ', en: 'Transportation' },
+      { value: 'maintenance', th: 'แผนกช่าง', en: 'Maintenance' }
+    ];
+
     let currentLang = 'th';
     let submittedResult = null;
     let lastHistoryRows = [];
+    let autoEmailSent = false;
+    let toastTimer = null;
     let candidate = { employeeId: '', name: '', department: '', attemptCount: 0 };
 
     const I18N = {
       th: {
         heroTitle: 'แบบทดสอบความรู้: การฝึกปฏิบัติงานและการอบรมพนักงานใหม่ (QP-HR-06)',
-        heroSubtitle: 'ใช้ได้ทุกแผนกในคลินิก • อ้างอิงระเบียบปฏิบัติฉบับควบคุม Rev.00',
         passRule: 'เกณฑ์ผ่าน: 80% (8 / 10 ข้อ)',
         regHeading: 'ลงทะเบียนเข้าสอบ',
         lblEmpId: 'รหัสพนักงาน',
         lblEmpName: 'ชื่อ-นามสกุล',
         lblEmpDept: 'แผนก / ฝ่าย',
+        deptPlaceholder: '-- เลือกแผนก / ฝ่าย --',
+        deptOther: 'อื่นๆ',
+        otherDeptPlaceholder: 'ระบุแผนก / ฝ่าย',
         lblOtherDept: 'ระบุแผนก / ฝ่ายอื่นๆ',
         btnStartExam: 'เริ่มทำแบบทดสอบ',
         btnCheckHistory: 'ตรวจสอบประวัติการสอบ',
@@ -632,38 +495,40 @@ table:has(#histBody) th:nth-child(5),
         sigApprover: 'ผู้อนุมัติ',
         histHeading: 'ประวัติการทำข้อสอบ & จำนวนครั้ง (Attempt Count)',
         thTime: 'วัน-เวลา',
-thExaminee: 'ชื่อผู้สอบ',
-thScore: 'คะแนน',
-thStatus: 'ผลการประเมิน',
-thAttempt: 'ครั้งที่',
+        thExaminee: 'ชื่อผู้สอบ',
+        thScore: 'คะแนน',
+        thStatus: 'ผลการประเมิน',
+        thAttempt: 'ครั้งที่',
         unselected: 'ยังไม่ได้เลือก',
         selected: 'เลือกแล้ว',
         answered: 'ตอบแล้ว',
         btnSubmit: 'ส่งคำตอบและตรวจคะแนน',
-        btnSendHtmlEmail: 'ส่งอีเมล(ผ่านระบบ)',
         btnCopy: 'คัดลอกสรุปผล',
         btnPrint: 'พิมพ์ / บันทึกเป็น PDF',
         btnRetake: 'ทำแบบทดสอบใหม่อีกครั้ง',
-        summaryHint: 'ปลายทาง: quality@phuketinter.com — ตรวจสอบหรือแก้ไขข้อความก่อนกดส่งอีเมลพร้อมโลโก้ได้',
+        summaryHint: 'ปลายทาง: quality@phuketinter.com — ระบบส่งอีเมลให้อัตโนมัติหลังส่งข้อสอบ',
         passText: 'ผ่านเกณฑ์',
         failText: 'ไม่ผ่านเกณฑ์',
         errReq: 'กรุณากรอก รหัสพนักงาน ชื่อ-นามสกุล และแผนกให้ครบถ้วน',
         errIncomplete: 'กรุณาตอบคำถามให้ครบทั้ง 10 ข้อก่อนส่งคำตอบ',
         copied: 'คัดลอกข้อความสรุปผลเรียบร้อยแล้ว',
-        savedLocal: 'บันทึกข้อมูลในเครื่องเรียบร้อย (ตั้งค่า APPS_SCRIPT_URL เพื่อบันทึกลง Google Sheet ชีต HR)',
-        savedSheet: 'บันทึกคะแนนลงเรียบร้อยแล้ว!',
-        emailSent: 'ส่งอีเมลไปยัง quality@phuketinter.com เรียบร้อยแล้ว',
-        emailNeedUrl: 'กรุณาตั้งค่า APPS_SCRIPT_URL ก่อนใช้งานปุ่มส่งอีเมลพร้อมโลโก้',
-        emailFailed: 'ส่งอีเมลไม่สำเร็จ กรุณาลองอีกครั้ง'
+        savedLocal: 'บันทึกเรียบร้อยแล้ว (ในเครื่อง)',
+        savedSheet: 'บันทึกเรียบร้อยแล้ว • กำลังส่งอีเมลอัตโนมัติ...',
+        emailSent: 'บันทึกและส่งอีเมล์แล้ว!',
+        emailAlreadySent: 'ส่งอีเมลสำหรับรอบนี้ไปแล้ว',
+        emailNeedUrl: 'กรุณาตั้งค่า APPS_SCRIPT_URL ก่อนใช้งานส่งอีเมล',
+        emailFailed: 'บันทึกแล้ว แต่ส่งอีเมลไม่สำเร็จ กรุณาลองใหม่อีกครั้ง'
       },
       en: {
         heroTitle: 'Knowledge Assessment: Staff Training & Onboarding Program (QP-HR-06)',
-        heroSubtitle: 'Applicable across all clinic departments • Controlled Procedure Rev.00',
         passRule: 'Passing Score: 80% (8 / 10)',
         regHeading: 'Exam Registration',
         lblEmpId: 'Employee ID',
         lblEmpName: 'Full Name',
         lblEmpDept: 'Department',
+        deptPlaceholder: '-- Select Department --',
+        deptOther: 'Other',
+        otherDeptPlaceholder: 'Specify department',
         lblOtherDept: 'Specify Other Department',
         btnStartExam: 'Start Exam',
         btnCheckHistory: 'Check Attempt History',
@@ -680,214 +545,54 @@ thAttempt: 'ครั้งที่',
         sigApprover: 'Approved by',
         histHeading: 'Attempt Count & Exam History',
         thTime: 'Timestamp',
-thExaminee: 'Examinee',
-thScore: 'Score',
-thStatus: 'Status',
-thAttempt: 'Attempt',
-unselected: 'Not selected',
+        thExaminee: 'Examinee',
+        thScore: 'Score',
+        thStatus: 'Status',
+        thAttempt: 'Attempt',
+        unselected: 'Not selected',
         selected: 'Selected',
         answered: 'Answered',
         btnSubmit: 'Submit & Grade Exam',
-        btnSendHtmlEmail: 'Send HTML Email with Logo',
         btnCopy: 'Copy Summary',
         btnPrint: 'Print / Save as PDF',
         btnRetake: 'Retake Exam',
-        summaryHint: 'Recipient: quality@phuketinter.com — Review or edit the summary before sending.',
+        summaryHint: 'Recipient: quality@phuketinter.com — Auto-sent on submission.',
         passText: 'PASS',
         failText: 'FAIL',
         errReq: 'Please fill in Employee ID, Name, and Department.',
         errIncomplete: 'Please answer all 10 questions before submitting.',
         copied: 'Summary copied to clipboard.',
-        savedLocal: 'Saved locally (configure APPS_SCRIPT_URL to write to Google Sheet HR).',
-        savedSheet: 'score saved already!.',
-        emailSent: 'HTML email with logo sent to quality@phuketinter.com.',
-        emailNeedUrl: 'Please configure APPS_SCRIPT_URL to use the HTML email button.',
-        emailFailed: 'Failed to send email. Please try again.'
+        savedLocal: 'Saved locally.',
+        savedSheet: 'Saved • Sending email automatically...',
+        emailSent: 'Saved and email sent!',
+        emailAlreadySent: 'Email already sent for this submission.',
+        emailNeedUrl: 'Please configure APPS_SCRIPT_URL to send email.',
+        emailFailed: 'Saved, but email failed. Please try again.'
       }
     };
 
     const QUESTIONS = [
-      {
-        id: 1,
-        cat: { th: 'หมวด 1 • วัตถุประสงค์ (1.1)', en: 'Section 1 • Objective (1.1)' },
-        q: {
-          th: 'วัตถุประสงค์หลักของการอบรมพนักงานใหม่ตาม QP-HR-06 คืออะไร?',
-          en: 'What is the primary objective of onboarding under QP-HR-06?'
-        },
-        choices: {
-          th: ['ลดชั่วโมงทำงานของแผนก', 'ให้เข้าใจนโยบาย จริยธรรม สิทธิ ความปลอดภัย และขอบเขตงานก่อนรับมอบหมาย', 'เปลี่ยนระบบบัญชีของคลินิก', 'ยกเลิกการประเมินทดลองงาน'],
-          en: ['Reduce department hours', 'Ensure understanding of policies, ethics, rights, safety, and scope before assignment', 'Replace clinic accounting', 'Waive probation reviews']
-        },
-        ans: 1,
-        ref: 'QP-HR-06 ข้อ 1.1',
-        exp: {
-          th: 'ข้อ 1.1 ระบุให้พนักงานใหม่เข้าใจนโยบาย ขอบังคับ จริยธรรม สิทธิสวัสดิการ ความปลอดภัยผู้ป่วย และขอบเขตงานก่อนรับมอบหมายภารกิจ',
-          en: 'Section 1.1 requires new staff to understand policies, rules, ethics, benefits, patient safety, and scope before duty assignment.'
-        }
-      },
-      {
-        id: 2,
-        cat: { th: 'หมวด 3 • คำนิยาม (3.3–3.4)', en: 'Section 3 • Definitions (3.3–3.4)' },
-        q: {
-          th: 'บทบาทของ Buddy / พี่เลี้ยง ตามเอกสาร QP-HR-06 คือข้อใด?',
-          en: 'What is the role of a Buddy / Mentor under QP-HR-06?'
-        },
-        choices: {
-          th: ['อนุมัติงบประมาณประจำปี', 'สอนงาน ติดตาม บันทึกความก้าวหน้า และแจ้งปัญหาต่อหัวหน้าแผนก', 'ตรวจใบอนุญาตประกอบวิชาชีพแทน HR', 'ออกหนังสือเตือนทางวินัย'],
-          en: ['Approve annual budget', 'Coach, track progress, log updates, and report issues to the department head', 'Verify licenses instead of HR', 'Issue disciplinary warnings']
-        },
-        ans: 1,
-        ref: 'QP-HR-06 ข้อ 3.4, 4.5',
-        exp: {
-          th: 'พี่เลี้ยง (Buddy) คือผู้ที่ได้รับมอบหมายให้สอนงาน ติดตาม บันทึกความก้าวหน้าเป็นระยะ และแจ้งข้อจำกัดหรือความเสี่ยงต่อหัวหน้าแผนก',
-          en: 'A Buddy coaches, monitors, logs periodic progress, and escalates constraints or risks to the department head.'
-        }
-      },
-      {
-        id: 3,
-        cat: { th: 'หมวด 4 • ผู้รับผิดชอบ (4.1)', en: 'Section 4 • Responsibilities (4.1)' },
-        q: {
-          th: 'หน้าที่หลักของฝ่ายทรัพยากรบุคคล (HR) ในกระบวนการ Onboarding คือข้อใด?',
-          en: 'Which duty belongs to Human Resources (HR) during onboarding?'
-        },
-        choices: {
-          th: ['ผ่าตัดและวินิจฉัยโรค', 'รับข้อมูลพนักงานใหม่ จัด Orientation ชี้แจงระเบียบ และติดตามเอกสาร OJT', 'ซ่อมบำรุงระบบปรับอากาศ', 'ตรวจสอบสต็อกยาเคมีบำบัด'],
-          en: ['Perform surgery and diagnosis', 'Receive new-hire data, run orientation, explain rules, and track OJT records', 'Maintain HVAC systems', 'Audit chemotherapy stock']
-        },
-        ans: 1,
-        ref: 'QP-HR-06 ข้อ 4.1',
-        exp: {
-          th: 'HR รับข้อมูลพนักงานใหม่ ยืนยันกำหนดการ จัด Orientation ชี้แจงขอบังคับ เก็บหลักฐานการรับทราบ และติดตามเอกสาร OJT',
-          en: 'HR confirms schedules, conducts orientation, explains policies, collects acknowledgments, and tracks OJT evidence.'
-        }
-      },
-      {
-        id: 4,
-        cat: { th: 'หมวด 5.1 • ความพร้อมก่อนเริ่มงาน (5.1.2)', en: 'Section 5.1 • Pre-Onboarding (5.1.2)' },
-        q: {
-          th: 'สำหรับตำแหน่งวิชาชีพ หากยังไม่มีหลักฐานการยืนยันใบอนุญาตและสิทธิการปฏิบัติงานควรทำอย่างไร?',
-          en: 'For clinical/licensed roles, what applies if license verification is incomplete?'
-        },
-        choices: {
-          th: ['มอบหมายงานวิชาชีพทันทีแล้วค่อยตามเอกสาร', 'ยังไม่มอบหมายงานวิชาชีพจนกว่าจะมีหลักฐานครบถ้วน', 'ให้ลงชื่อแทนในระบบ', 'ข้ามขั้นตอนการตรวจสอบ'],
-          en: ['Assign clinical duties first', 'Do not assign clinical duties until evidence is complete', 'Sign on behalf of staff', 'Skip verification']
-        },
-        ans: 1,
-        ref: 'QP-HR-06 ข้อ 5.1.2',
-        exp: {
-          th: 'ข้อ 5.1.2 กำหนดให้ HR รับผลการตรวจยืนยันใบอนุญาตและสิทธิการปฏิบัติงาน และไม่มอบหมายงานวิชาชีพจนกว่าจะมีหลักฐานครบ',
-          en: 'Clause 5.1.2 prohibits assigning licensed duties until license and privilege verification is complete.'
-        }
-      },
-      {
-        id: 5,
-        cat: { th: 'หมวด 5.1 • สิทธิการเข้าถึงระบบ (5.1.5)', en: 'Section 5.1 • System Access (5.1.5)' },
-        q: {
-          th: 'หากเอกสารหรือสิทธิการทำงานไม่ครบถ้วน HR และหน่วยงานที่เกี่ยวข้องต้องดำเนินการอย่างไร?',
-          en: 'What must happen if documents or system access rights are incomplete?'
-        },
-        choices: {
-          th: ['บันทึกรายการค้าง แจ้งหน่วยงานที่เกี่ยว และจำกัดงานที่ต้องใช้สิทธินั้นจนกว่าจะแก้ไขครบ', 'ปิดระบบทั้งคลินิก', 'ไม่ต้องบันทึกใดๆ', 'ให้ใช้รหัสผ่านร่วมกัน'],
-          en: ['Log pending items, notify stakeholders, and restrict restricted tasks until resolved', 'Shut down the clinic', 'Keep no record', 'Share passwords']
-        },
-        ans: 0,
-        ref: 'QP-HR-06 ข้อ 5.1.5',
-        exp: {
-          th: 'ข้อ 5.1.5 ระบุให้บันทึกรายการค้าง แจ้งหน่วยงานที่เกี่ยวข้อง และจำกัดงานที่ต้องใช้สิทธินั้นจนกว่าจะแก้ไขครบถ้วน',
-          en: 'Clause 5.1.5 requires logging pending items, alerting relevant units, and limiting restricted work until resolved.'
-        }
-      },
-      {
-        id: 6,
-        cat: { th: 'หมวด 5.2 • ความปลอดภัยผู้ป่วย (5.2.4)', en: 'Section 5.2 • Patient Safety (5.2.4)' },
-        q: {
-          th: 'หัวข้อใดที่ QA/หน่วยงานที่เกี่ยวข้องต้องชี้แจงในขั้น Orientation & OJT?',
-          en: 'Which topic must QA/relevant units cover during Orientation & OJT?'
-        },
-        choices: {
-          th: ['การตั้งราคาแพ็กเกจท่องเที่ยว', 'ความปลอดภัยผู้ป่วย การป้องกันควบคุมการติดเชื้อ การรักษาความลับ และการรายงานอุบัติการณ์', 'การเลือกสีผ้าม่านห้องประชุม', 'การจองตั๋วเครื่องบิน'],
-          en: ['Tour pricing', 'Patient safety, infection prevention & control, confidentiality, and incident reporting', 'Curtain colors', 'Flight booking']
-        },
-        ans: 1,
-        ref: 'QP-HR-06 ข้อ 5.2.4',
-        exp: {
-          th: 'ข้อ 5.2.4 เน้นความปลอดภัยผู้ป่วย การป้องกันและควบคุมการติดเชื้อ การรักษาความลับ และการรายงานอุบัติการณ์ตามความเสี่ยงของงาน',
-          en: 'Clause 5.2.4 mandates patient safety, IPC, confidentiality, and risk-based incident reporting.'
-        }
-      },
-      {
-        id: 7,
-        cat: { th: 'หมวด 5.2 • การทดลองงาน (5.2.5)', en: 'Section 5.2 • Probation Reference (5.2.5)' },
-        q: {
-          th: 'การชี้แจงเงื่อนไขและเกณฑ์ทดลองงานอ้างอิงตามเอกสารใดเพื่อไม่ให้จัดทำซ้ำ?',
-          en: 'Which procedure governs probation criteria to avoid duplication?'
-        },
-        choices: {
-          th: ['QP-HR-008', 'QP-FIN-001', 'QP-IT-999', 'ไม่ต้องอ้างอิงเอกสารใด'],
-          en: ['QP-HR-008', 'QP-FIN-001', 'QP-IT-999', 'No reference required']
-        },
-        ans: 0,
-        ref: 'QP-HR-06 ข้อ 5.2.5',
-        exp: {
-          th: 'ข้อ 5.2.5 ระบุให้ดำเนินการชี้แจงเงื่อนไขและเกณฑ์ทดลองงานตาม QP-HR-008 โดยไม่จัดแบบรับทราบซ้ำใน SOP นี้',
-          en: 'Clause 5.2.5 directs probation terms and records to QP-HR-008 without duplicating acknowledgment forms.'
-        }
-      },
-      {
-        id: 8,
-        cat: { th: 'หมวด 5.2 • การประเมินสมรรถนะ (5.2.8)', en: 'Section 5.2 • Competency Review (5.2.8)' },
-        q: {
-          th: 'ก่อนอนุญาตให้พนักงานทำงานด้วยตนเอง หัวหน้าแผนกต้องทำสิ่งใด?',
-          en: 'Before authorizing independent work, what must the department head review?'
-        },
-        choices: {
-          th: ['ทบทวนผลการฝึกและหลักฐานสมรรถนะที่จำเป็นตามเกณฑ์และข้อจำกัดใบอนุญาต', 'ให้ทำงานคนเดียวทันทีในวันแรก', 'นับเฉพาะอายุงาน', 'ไม่ต้องตรวจสอบหลักฐาน'],
-          en: ['Review training outcomes, competency evidence, criteria, and license limits', 'Assign solo work on day one', 'Count tenure only', 'Skip evidence review']
-        },
-        ans: 0,
-        ref: 'QP-HR-06 ข้อ 5.2.8',
-        exp: {
-          th: 'ข้อ 5.2.8 กำหนดให้หัวหน้าแผนกทบทวนผลการฝึกและหลักฐานสมรรถนะก่อนอนุญาตให้ทำงานด้วยตนเอง',
-          en: 'Clause 5.2.8 requires reviewing training results and competency evidence before independent authorization.'
-        }
-      },
-      {
-        id: 9,
-        cat: { th: 'หมวด 5.2 • ไม่ผ่านทักษะบังคับ (5.2.9)', en: 'Section 5.2 • Failed Competency (5.2.9)' },
-        q: {
-          th: 'กรณีพนักงานไม่ผ่านทักษะภาคบังคับ ควรดำเนินการอย่างไร?',
-          en: 'What is the required action if a staff member fails a mandatory skill?'
-        },
-        choices: {
-          th: ['จัดสอนซ้ำ/ประเมินซ้ำ และจำกัดการทำงานเสี่ยงโดยลำพังจนกว่าจะผ่านและมีหลักฐาน', 'ปล่อยผ่านเพื่อไม่ให้เสียเวลา', 'ลบประวัติการประเมิน', 'ย้ายออกทันทีโดยไม่ประเมิน'],
-          en: ['Re-train/re-assess and restrict solo high-risk work until passed with evidence', 'Pass anyway', 'Delete assessment logs', 'Dismiss without review']
-        },
-        ans: 0,
-        ref: 'QP-HR-06 ข้อ 5.2.9',
-        exp: {
-          th: 'ข้อ 5.2.9 กำหนดให้จัดสอนซ้ำ/ประเมินซ้ำ และจำกัดการทำงานเสี่ยงโดยลำพังจนกว่าจะผ่านและมีหลักฐาน',
-          en: 'Clause 5.2.9 mandates re-training/re-assessment and restricting solo high-risk tasks until evidenced pass.'
-        }
-      },
-      {
-        id: 10,
-        cat: { th: 'หมวด 5.2 • ขาดกิจกรรม (5.2.11)', en: 'Section 5.2 • Missed Activity (5.2.11)' },
-        q: {
-          th: 'หากพนักงานขาดกิจกรรมการอบรมที่จำเป็นต่อความปลอดภัย ควรปฏิบัติอย่างไร?',
-          en: 'If staff miss a safety-critical onboarding activity, what applies?'
-        },
-        choices: {
-          th: ['บันทึกเหตุผลและจัดชดเชย โดยไม่ยกเว้นการอบรมที่จำเป็นต่อความปลอดภัย', 'ยกเว้นให้เสมอหากงานยุ่ง', 'นับว่าผ่านอัตโนมัติ', 'รอประเมินปลายปีหน้า'],
-          en: ['Record reason and reschedule; never waive safety-critical training', 'Always waive when busy', 'Auto-pass', 'Wait until next year']
-        },
-        ans: 0,
-        ref: 'QP-HR-06 ข้อ 5.2.11',
-        exp: {
-          th: 'ข้อ 5.2.11 ระบุให้บันทึกเหตุผลและจัดชดเชย โดยไม่ยกเว้นการอบรมที่จำเป็นต่อความปลอดภัยก่อนมอบหมายงาน',
-          en: 'Clause 5.2.11 requires logging reasons and making up sessions without waiving safety-critical training.'
-        }
-      }
+      { id: 1, cat: { th: 'หมวด 1 • วัตถุประสงค์ (1.1)', en: 'Section 1 • Objective (1.1)' }, q: { th: 'วัตถุประสงค์หลักของการอบรมพนักงานใหม่ตาม QP-HR-06 คืออะไร?', en: 'What is the primary objective of onboarding under QP-HR-06?' }, choices: { th: ['ลดชั่วโมงทำงานของแผนก', 'ให้เข้าใจนโยบาย จริยธรรม สิทธิ ความปลอดภัย และขอบเขตงานก่อนรับมอบหมาย', 'เปลี่ยนระบบบัญชีของคลินิก', 'ยกเลิกการประเมินทดลองงาน'], en: ['Reduce department hours', 'Ensure understanding of policies, ethics, rights, safety, and scope before assignment', 'Replace clinic accounting', 'Waive probation reviews'] }, ans: 1, ref: 'QP-HR-06 ข้อ 1.1', exp: { th: 'ข้อ 1.1 ระบุให้พนักงานใหม่เข้าใจนโยบาย ขอบังคับ จริยธรรม สิทธิสวัสดิการ ความปลอดภัยผู้ป่วย และขอบเขตงานก่อนรับมอบหมายภารกิจ', en: 'Section 1.1 requires new staff to understand policies, rules, ethics, benefits, patient safety, and scope before duty assignment.' } },
+      { id: 2, cat: { th: 'หมวด 3 • คำนิยาม (3.3–3.4)', en: 'Section 3 • Definitions (3.3–3.4)' }, q: { th: 'บทบาทของ Buddy / พี่เลี้ยง ตามเอกสาร QP-HR-06 คือข้อใด?', en: 'What is the role of a Buddy / Mentor under QP-HR-06?' }, choices: { th: ['อนุมัติงบประมาณประจำปี', 'สอนงาน ติดตาม บันทึกความก้าวหน้า และแจ้งปัญหาต่อหัวหน้าแผนก', 'ตรวจใบอนุญาตประกอบวิชาชีพแทน HR', 'ออกหนังสือเตือนทางวินัย'], en: ['Approve annual budget', 'Coach, track progress, log updates, and report issues to the department head', 'Verify licenses instead of HR', 'Issue disciplinary warnings'] }, ans: 1, ref: 'QP-HR-06 ข้อ 3.4, 4.5', exp: { th: 'พี่เลี้ยง (Buddy) คือผู้ที่ได้รับมอบหมายให้สอนงาน ติดตาม บันทึกความก้าวหน้าเป็นระยะ และแจ้งข้อจำกัดหรือความเสี่ยงต่อหัวหน้าแผนก', en: 'A Buddy coaches, monitors, logs periodic progress, and escalates constraints or risks to the department head.' } },
+      { id: 3, cat: { th: 'หมวด 4 • ผู้รับผิดชอบ (4.1)', en: 'Section 4 • Responsibilities (4.1)' }, q: { th: 'หน้าที่หลักของฝ่ายทรัพยากรบุคคล (HR) ในกระบวนการ Onboarding คือข้อใด?', en: 'Which duty belongs to Human Resources (HR) during onboarding?' }, choices: { th: ['ผ่าตัดและวินิจฉัยโรค', 'รับข้อมูลพนักงานใหม่ จัด Orientation ชี้แจงระเบียบ และติดตามเอกสาร OJT', 'ซ่อมบำรุงระบบปรับอากาศ', 'ตรวจสอบสต็อกยาเคมีบำบัด'], en: ['Perform surgery and diagnosis', 'Receive new-hire data, run orientation, explain rules, and track OJT records', 'Maintain HVAC systems', 'Audit chemotherapy stock'] }, ans: 1, ref: 'QP-HR-06 ข้อ 4.1', exp: { th: 'HR รับข้อมูลพนักงานใหม่ ยืนยันกำหนดการ จัด Orientation ชี้แจงขอบังคับ เก็บหลักฐานการรับทราบ และติดตามเอกสาร OJT', en: 'HR confirms schedules, conducts orientation, explains policies, collects acknowledgments, and tracks OJT evidence.' } },
+      { id: 4, cat: { th: 'หมวด 5.1 • ความพร้อมก่อนเริ่มงาน (5.1.2)', en: 'Section 5.1 • Pre-Onboarding (5.1.2)' }, q: { th: 'สำหรับตำแหน่งวิชาชีพ หากยังไม่มีหลักฐานการยืนยันใบอนุญาตและสิทธิการปฏิบัติงานควรทำอย่างไร?', en: 'For clinical/licensed roles, what applies if license verification is incomplete?' }, choices: { th: ['มอบหมายงานวิชาชีพทันทีแล้วค่อยตามเอกสาร', 'ยังไม่มอบหมายงานวิชาชีพจนกว่าจะมีหลักฐานครบถ้วน', 'ให้ลงชื่อแทนในระบบ', 'ข้ามขั้นตอนการตรวจสอบ'], en: ['Assign clinical duties first', 'Do not assign clinical duties until evidence is complete', 'Sign on behalf of staff', 'Skip verification'] }, ans: 1, ref: 'QP-HR-06 ข้อ 5.1.2', exp: { th: 'ข้อ 5.1.2 กำหนดให้ HR รับผลการตรวจยืนยันใบอนุญาตและสิทธิการปฏิบัติงาน และไม่มอบหมายงานวิชาชีพจนกว่าจะมีหลักฐานครบ', en: 'Clause 5.1.2 prohibits assigning licensed duties until license and privilege verification is complete.' } },
+      { id: 5, cat: { th: 'หมวด 5.1 • สิทธิการเข้าถึงระบบ (5.1.5)', en: 'Section 5.1 • System Access (5.1.5)' }, q: { th: 'หากเอกสารหรือสิทธิการทำงานไม่ครบถ้วน HR และหน่วยงานที่เกี่ยวข้องต้องดำเนินการอย่างไร?', en: 'What must happen if documents or system access rights are incomplete?' }, choices: { th: ['บันทึกรายการค้าง แจ้งหน่วยงานที่เกี่ยว และจำกัดงานที่ต้องใช้สิทธินั้นจนกว่าจะแก้ไขครบ', 'ปิดระบบทั้งคลินิก', 'ไม่ต้องบันทึกใดๆ', 'ให้ใช้รหัสผ่านร่วมกัน'], en: ['Log pending items, notify stakeholders, and restrict restricted tasks until resolved', 'Shut down the clinic', 'Keep no record', 'Share passwords'] }, ans: 0, ref: 'QP-HR-06 ข้อ 5.1.5', exp: { th: 'ข้อ 5.1.5 ระบุให้บันทึกรายการค้าง แจ้งหน่วยงานที่เกี่ยวข้อง และจำกัดงานที่ต้องใช้สิทธินั้นจนกว่าจะแก้ไขครบถ้วน', en: 'Clause 5.1.5 requires logging pending items, alerting relevant units, and limiting restricted work until resolved.' } },
+      { id: 6, cat: { th: 'หมวด 5.2 • ความปลอดภัยผู้ป่วย (5.2.4)', en: 'Section 5.2 • Patient Safety (5.2.4)' }, q: { th: 'หัวข้อใดที่ QA/หน่วยงานที่เกี่ยวข้องต้องชี้แจงในขั้น Orientation & OJT?', en: 'Which topic must QA/relevant units cover during Orientation & OJT?' }, choices: { th: ['การตั้งราคาแพ็กเกจท่องเที่ยว', 'ความปลอดภัยผู้ป่วย การป้องกันควบคุมการติดเชื้อ การรักษาความลับ และการรายงานอุบัติการณ์', 'การเลือกสีผ้าม่านห้องประชุม', 'การจองตั๋วเครื่องบิน'], en: ['Tour pricing', 'Patient safety, infection prevention & control, confidentiality, and incident reporting', 'Curtain colors', 'Flight booking'] }, ans: 1, ref: 'QP-HR-06 ข้อ 5.2.4', exp: { th: 'ข้อ 5.2.4 เน้นความปลอดภัยผู้ป่วย การป้องกันและควบคุมการติดเชื้อ การรักษาความลับ และการรายงานอุบัติการณ์ตามความเสี่ยงของงาน', en: 'Clause 5.2.4 mandates patient safety, IPC, confidentiality, and risk-based incident reporting.' } },
+      { id: 7, cat: { th: 'หมวด 5.2 • การทดลองงาน (5.2.5)', en: 'Section 5.2 • Probation Reference (5.2.5)' }, q: { th: 'การชี้แจงเงื่อนไขและเกณฑ์ทดลองงานอ้างอิงตามเอกสารใดเพื่อไม่ให้จัดทำซ้ำ?', en: 'Which procedure governs probation criteria to avoid duplication?' }, choices: { th: ['QP-HR-008', 'QP-FIN-001', 'QP-IT-999', 'ไม่ต้องอ้างอิงเอกสารใด'], en: ['QP-HR-008', 'QP-FIN-001', 'QP-IT-999', 'No reference required'] }, ans: 0, ref: 'QP-HR-06 ข้อ 5.2.5', exp: { th: 'ข้อ 5.2.5 ระบุให้ดำเนินการชี้แจงเงื่อนไขและเกณฑ์ทดลองงานตาม QP-HR-008 โดยไม่จัดแบบรับทราบซ้ำใน SOP นี้', en: 'Clause 5.2.5 directs probation terms and records to QP-HR-008 without duplicating acknowledgment forms.' } },
+      { id: 8, cat: { th: 'หมวด 5.2 • การประเมินสมรรถนะ (5.2.8)', en: 'Section 5.2 • Competency Review (5.2.8)' }, q: { th: 'ก่อนอนุญาตให้พนักงานทำงานด้วยตนเอง หัวหน้าแผนกต้องทำสิ่งใด?', en: 'Before authorizing independent work, what must the department head review?' }, choices: { th: ['ทบทวนผลการฝึกและหลักฐานสมรรถนะที่จำเป็นตามเกณฑ์และข้อจำกัดใบอนุญาต', 'ให้ทำงานคนเดียวทันทีในวันแรก', 'นับเฉพาะอายุงาน', 'ไม่ต้องตรวจสอบหลักฐาน'], en: ['Review training outcomes, competency evidence, criteria, and license limits', 'Assign solo work on day one', 'Count tenure only', 'Skip evidence review'] }, ans: 0, ref: 'QP-HR-06 ข้อ 5.2.8', exp: { th: 'ข้อ 5.2.8 กำหนดให้หัวหน้าแผนกทบทวนผลการฝึกและหลักฐานสมรรถนะก่อนอนุญาตให้ทำงานด้วยตนเอง', en: 'Clause 5.2.8 requires reviewing training results and competency evidence before independent authorization.' } },
+      { id: 9, cat: { th: 'หมวด 5.2 • ไม่ผ่านทักษะบังคับ (5.2.9)', en: 'Section 5.2 • Failed Competency (5.2.9)' }, q: { th: 'กรณีพนักงานไม่ผ่านทักษะภาคบังคับ ควรดำเนินการอย่างไร?', en: 'What is the required action if a staff member fails a mandatory skill?' }, choices: { th: ['จัดสอนซ้ำ/ประเมินซ้ำ และจำกัดการทำงานเสี่ยงโดยลำพังจนกว่าจะผ่านและมีหลักฐาน', 'ปล่อยผ่านเพื่อไม่ให้เสียเวลา', 'ลบประวัติการประเมิน', 'ย้ายออกทันทีโดยไม่ประเมิน'], en: ['Re-train/re-assess and restrict solo high-risk work until passed with evidence', 'Pass anyway', 'Delete assessment logs', 'Dismiss without review'] }, ans: 0, ref: 'QP-HR-06 ข้อ 5.2.9', exp: { th: 'ข้อ 5.2.9 กำหนดให้จัดสอนซ้ำ/ประเมินซ้ำ และจำกัดการทำงานเสี่ยงโดยลำพังจนกว่าจะผ่านและมีหลักฐาน', en: 'Clause 5.2.9 mandates re-training/re-assessment and restricting solo high-risk tasks until evidenced pass.' } },
+      { id: 10, cat: { th: 'หมวด 5.2 • ขาดกิจกรรม (5.2.11)', en: 'Section 5.2 • Missed Activity (5.2.11)' }, q: { th: 'หากพนักงานขาดกิจกรรมการอบรมที่จำเป็นต่อความปลอดภัย ควรปฏิบัติอย่างไร?', en: 'If staff miss a safety-critical onboarding activity, what applies?' }, choices: { th: ['บันทึกเหตุผลและจัดชดเชย โดยไม่ยกเว้นการอบรมที่จำเป็นต่อความปลอดภัย', 'ยกเว้นให้เสมอหากงานยุ่ง', 'นับว่าผ่านอัตโนมัติ', 'รอประเมินปลายปีหน้า'], en: ['Record reason and reschedule; never waive safety-critical training', 'Always waive when busy', 'Auto-pass', 'Wait until next year'] }, ans: 0, ref: 'QP-HR-06 ข้อ 5.2.11', exp: { th: 'ข้อ 5.2.11 ระบุให้บันทึกเหตุผลและจัดชดเชย โดยไม่ยกเว้นการอบรมที่จำเป็นต่อความปลอดภัยก่อนมอบหมายงาน', en: 'Clause 5.2.11 requires logging reasons and making up sessions without waiving safety-critical training.' } }
     ];
+
+    function showToast(message, isError = false) {
+      const el = document.getElementById('toastBanner');
+      if (!el) return;
+      el.textContent = message;
+      el.classList.toggle('error', Boolean(isError));
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 4200);
+    }
 
     function createFallbackLogo() {
       const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -898,23 +603,35 @@ unselected: 'Not selected',
       return svg;
     }
 
+    function renderDepartmentOptions(lang) {
+      const t = I18N[lang];
+      const select = document.getElementById('empDept');
+      const prevValue = select.value;
+      const options = [
+        `<option value="">${t.deptPlaceholder}</option>`,
+        ...DEPARTMENTS.map(d => `<option value="${d.value}">${d[lang]}</option>`),
+        `<option value="__OTHER__">${t.deptOther}</option>`
+      ];
+      select.innerHTML = options.join('');
+      if (prevValue) select.value = prevValue;
+      document.getElementById('otherDept').placeholder = t.otherDeptPlaceholder;
+    }
+
     function setLang(lang) {
       currentLang = lang;
       document.documentElement.lang = lang;
       document.getElementById('btnTH').classList.toggle('active', lang === 'th');
       document.getElementById('btnEN').classList.toggle('active', lang === 'en');
+      renderDepartmentOptions(lang);
       applyI18n();
       renderQuestions();
       renderHistory(lastHistoryRows);
-      if (submittedResult) {
-        buildSummaryText(submittedResult);
-      }
+      if (submittedResult) buildSummaryText(submittedResult);
     }
 
     function applyI18n() {
       const t = I18N[currentLang];
       document.getElementById('heroTitle').textContent = t.heroTitle;
-      document.getElementById('heroSubtitle').textContent = t.heroSubtitle;
       document.getElementById('passRuleBadge').textContent = t.passRule;
       document.getElementById('regHeading').textContent = t.regHeading;
       document.getElementById('lblEmpId').textContent = t.lblEmpId;
@@ -935,13 +652,12 @@ unselected: 'Not selected',
       document.getElementById('sigCheckerLbl').textContent = t.sigChecker;
       document.getElementById('sigApproverLbl').textContent = t.sigApprover;
       document.getElementById('histHeading').textContent = t.histHeading;
-     document.getElementById('thTime').textContent = t.thTime;
-document.getElementById('thExaminee').textContent = t.thExaminee;
-document.getElementById('thScore').textContent = t.thScore;
-document.getElementById('thStatus').textContent = t.thStatus;
-document.getElementById('thAttempt').textContent = t.thAttempt;
+      document.getElementById('thTime').textContent = t.thTime;
+      document.getElementById('thExaminee').textContent = t.thExaminee;
+      document.getElementById('thScore').textContent = t.thScore;
+      document.getElementById('thStatus').textContent = t.thStatus;
+      document.getElementById('thAttempt').textContent = t.thAttempt;
       document.getElementById('btnSubmitExam').textContent = t.btnSubmit;
-      document.getElementById('btnSendHtmlEmail').textContent = t.btnSendHtmlEmail;
       document.getElementById('btnCopySummary').textContent = t.btnCopy;
       document.getElementById('btnPrintPdf').textContent = t.btnPrint;
       document.getElementById('btnRetake').textContent = t.btnRetake;
@@ -956,18 +672,13 @@ document.getElementById('thAttempt').textContent = t.thAttempt;
 
     function getDepartmentValue() {
       const sel = document.getElementById('empDept').value;
-      if (sel === '__OTHER__') {
-        return document.getElementById('otherDept').value.trim();
-      }
-      return sel;
+      if (sel === '__OTHER__') return document.getElementById('otherDept').value.trim();
+      const found = DEPARTMENTS.find(d => d.value === sel);
+      return found ? found[currentLang] : sel;
     }
 
     function getLocalHistory() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-      } catch {
-        return [];
-      }
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { return []; }
     }
 
     function saveLocalHistory(entry) {
@@ -989,17 +700,12 @@ document.getElementById('thAttempt').textContent = t.thAttempt;
       const empId = String(userInfo?.employeeId || '').trim().toLowerCase();
       const name = String(userInfo?.name || '').trim().toLowerCase();
       const dept = String(userInfo?.department || '').trim().toLowerCase();
-
       if (!empId && !name && !dept) return [];
-
-      return list.filter(item => {
-        const itemId = String(item?.employeeId || '').trim().toLowerCase();
-        const itemName = String(item?.name || '').trim().toLowerCase();
-        const itemDept = String(item?.department || '').trim().toLowerCase();
-        return (!empId || itemId === empId)
-          && (!name || itemName === name)
-          && (!dept || itemDept === dept);
-      });
+      return list.filter(item =>
+        (!empId || String(item?.employeeId || '').trim().toLowerCase() === empId) &&
+        (!name || String(item?.name || '').trim().toLowerCase() === name) &&
+        (!dept || String(item?.department || '').trim().toLowerCase() === dept)
+      );
     }
 
     async function refreshHistory() {
@@ -1009,7 +715,6 @@ document.getElementById('thAttempt').textContent = t.thAttempt;
       const userInfo = { employeeId: empId, name, department: dept };
 
       let rows = filterHistoryForUser_(getLocalHistory(), userInfo);
-
       if (APPS_SCRIPT_URL && !APPS_SCRIPT_URL.startsWith('REPLACE_') && (empId || name || dept)) {
         try {
           const url = `${APPS_SCRIPT_URL}?action=stats&employeeId=${encodeURIComponent(empId)}&name=${encodeURIComponent(name)}&department=${encodeURIComponent(dept)}`;
@@ -1022,92 +727,60 @@ document.getElementById('thAttempt').textContent = t.thAttempt;
           console.warn('Stats fetch fallback to local:', err);
         }
       }
-
       lastHistoryRows = rows;
       candidate.attemptCount = rows.length;
       renderHistory(rows);
     }
 
     function formatCleanTimestamp_(raw) {
-  const s = String(raw || '').trim();
-  if (!s) return '-';
-  // ตัดส่วน GMT+xxxx (...) หรือ (เวลาอินโดจีน) ออก
-  let cleaned = s.replace(/\s*GMT[+-]\d{4}.*$/i, '').replace(/\s*\([^)]*\)\s*$/g, '').trim();
+      const s = String(raw || '').trim();
+      if (!s) return '-';
+      const cleaned = s.replace(/\s*GMT[+-]\d{4}.*$/i, '').replace(/\s*\([^)]*\)\s*$/g, '').trim();
+      const m = cleaned.match(/^[A-Za-z]{3}\s+([A-Za-z]{3})\s+(\d{1,2})\s+(\d{4})\s+(\d{2}:\d{2}:\d{2})$/);
+      if (m) {
+        const months = { Jan: '01', Feb: '02', Mar: '03', Apr: '04', May: '05', Jun: '06', Jul: '07', Aug: '08', Sep: '09', Oct: '10', Nov: '11', Dec: '12' };
+        return `${String(m[2]).padStart(2, '0')}/${months[m[1]] || '01'}/${Number(m[3]) + 543} ${m[4]}`;
+      }
+      return cleaned || '-';
+    }
 
-  // ถ้าเป็นรูปแบบ Date string เช่น "Fri Dec 25 2026 11:07:37" ให้แปลงเป็น DD/MM/BBBB HH:mm:ss
-  const m = cleaned.match(/^[A-Za-z]{3}\s+([A-Za-z]{3})\s+(\d{1,2})\s+(\d{4})\s+(\d{2}:\d{2}:\d{2})$/);
-  if (m) {
-    const months = {
-      Jan: '01', Feb: '02', Mar: '03', Apr: '04', May: '05', Jun: '06',
-      Jul: '07', Aug: '08', Sep: '09', Oct: '10', Nov: '11', Dec: '12'
-    };
-    const mm = months[m[1]] || '01';
-    const dd = String(m[2]).padStart(2, '0');
-    const yyyyBE = Number(m[3]) + 543;
-    return `${dd}/${mm}/${yyyyBE} ${m[4]}`;
-  }
-  return cleaned || '-';
-}
-function formatStatusLabel(row) {
-  const isPass =
-    row.passed === true ||
-    /pass|ผ่าน/i.test(String(row.status || ''));
+    function renderHistory(rows = []) {
+      const t = I18N[currentLang];
+      const tbody = document.getElementById('histBody');
+      const summary = document.getElementById('histSummary');
+      const empId = document.getElementById('empId')?.value.trim() || candidate.employeeId || '';
+      const name = document.getElementById('empName')?.value.trim() || candidate.name || '';
+      const dept = getDepartmentValue() || candidate.department || '';
+      const filtered = filterHistoryForUser_(rows, { employeeId: empId, name, department: dept });
 
-  const lang = typeof currentLang !== 'undefined' ? currentLang : 'th';
-  if (lang === 'en') {
-    return isPass ? 'PASS' : 'FAIL';
-  }
-  return isPass ? 'ผ่านเกณฑ์' : 'ไม่ผ่านเกณฑ์';
-}
+      if (summary) { summary.textContent = ''; summary.classList.add('hidden'); }
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);">${currentLang === 'th' ? 'ยังไม่มีประวัติการทำข้อสอบของผู้สอบรายนี้' : 'No attempt history for this examinee'}</td></tr>`;
+        return;
+      }
 
-function renderHistory(rows = []) {
-  const t = I18N[currentLang];
-  const tbody = document.getElementById('histBody');
-  const summary = document.getElementById('histSummary');
-
-  const empId = document.getElementById('empId')?.value.trim() || candidate.employeeId || '';
-  const name = document.getElementById('empName')?.value.trim() || candidate.name || '';
-  const dept = getDepartmentValue() || candidate.department || '';
-
-  const filtered = filterHistoryForUser_(rows, { employeeId: empId, name, department: dept });
-
-  if (summary) {
-    summary.textContent = '';
-    summary.classList.add('hidden');
-  }
-
-  if (!filtered.length) {
-    tbody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);">${
-      currentLang === 'th' ? 'ยังไม่มีประวัติการทำข้อสอบของผู้สอบรายนี้' : 'No attempt history for this examinee'
-    }</td></tr>`;
-    return;
-  }
-
-  tbody.innerHTML = filtered.slice(0, 8).map((r, idx) => {
-    const scoreText = String(r.score || '0/10');
-    const { ratio } = parseScoreRatioClient_(scoreText);
-    const passed = ratio >= 0.8;
-    const attemptNo = r.attempt || (filtered.length - idx);
-    const personName = String(r.name || name || '-').trim();
-    const timeText = formatCleanTimestamp_(r.timestamp);
-    const attemptLabel = currentLang === 'th' ? `ครั้งที่ ${attemptNo}` : `#${attemptNo}`;
-
-    return `<tr>
-  <td>${timeText}</td>
-  <td>${personName}</td>
-  <td>${scoreText}</td>
-  <td><span class="badge ${passed ? 'badge-pass' : 'badge-fail'}">${passed ? t.passText : t.failText}</span></td>
-  <td>${attemptNo}</td>
-</tr>`;
-  }).join('');
-}
+      tbody.innerHTML = filtered.slice(0, 8).map((r, idx) => {
+        const scoreText = String(r.score || '0/10');
+        const { ratio } = parseScoreRatioClient_(scoreText);
+        const passed = ratio >= 0.8;
+        const attemptNo = r.attempt || (filtered.length - idx);
+        const personName = String(r.name || name || '-').trim();
+        const timeText = formatCleanTimestamp_(r.timestamp);
+        return `<tr>
+          <td>${timeText}</td>
+          <td>${personName}</td>
+          <td>${scoreText}</td>
+          <td><span class="badge ${passed ? 'badge-pass' : 'badge-fail'}">${passed ? t.passText : t.failText}</span></td>
+          <td>${attemptNo}</td>
+        </tr>`;
+      }).join('');
+    }
 
     function validateCandidate() {
       const empId = document.getElementById('empId').value.trim();
       const name = document.getElementById('empName').value.trim();
       const dept = getDepartmentValue();
       const errEl = document.getElementById('regError');
-
       if (!empId || !name || !dept) {
         errEl.textContent = I18N[currentLang].errReq;
         return null;
@@ -1121,8 +794,8 @@ function renderHistory(rows = []) {
       if (!info) return;
       candidate = { ...info, attemptCount: candidate.attemptCount || 0 };
       await refreshHistory();
-
       submittedResult = null;
+      autoEmailSent = false;
       document.getElementById('summarySection').classList.add('hidden');
       document.getElementById('registerPage').classList.add('hidden');
       document.getElementById('examPage').classList.remove('hidden');
@@ -1148,12 +821,9 @@ function renderHistory(rows = []) {
     function updateQuizHeader() {
       const t = I18N[currentLang];
       const answeredCount = Object.keys(getSelectedAnswers()).length;
-      document.getElementById('qDocLine').textContent =
-        `${DOC_CODE} • ${currentLang === 'th' ? 'ครั้งที่ส่งเดิม' : 'Previous Attempts'}: ${candidate.attemptCount || 0}`;
-      document.getElementById('qUserLine').textContent =
-        `${currentLang === 'th' ? 'ผู้เข้าสอบ' : 'Examinee'}: ${candidate.employeeId || '-'} | ${candidate.name || '-'} (${candidate.department || '-'})`;
-      document.getElementById('qProgressLine').textContent =
-        `${t.answered} ${answeredCount} / ${QUESTIONS.length} ${currentLang === 'th' ? 'ข้อ' : 'Q'}`;
+      document.getElementById('qDocLine').textContent = `${DOC_CODE} • ${currentLang === 'th' ? 'ครั้งที่ส่งเดิม' : 'Previous Attempts'}: ${candidate.attemptCount || 0}`;
+      document.getElementById('qUserLine').textContent = `${currentLang === 'th' ? 'ผู้เข้าสอบ' : 'Examinee'}: ${candidate.employeeId || '-'} | ${candidate.name || '-'} (${candidate.department || '-'})`;
+      document.getElementById('qProgressLine').textContent = `${t.answered} ${answeredCount} / ${QUESTIONS.length} ${currentLang === 'th' ? 'ข้อ' : 'Q'}`;
     }
 
     function renderQuestions() {
@@ -1168,33 +838,17 @@ function renderHistory(rows = []) {
         let expHtml = '';
         if (submittedResult) {
           const detail = submittedResult.details[idx];
-          expHtml = `<div class="explanation">
-            <strong>${detail.correct ? '✓ ' : '✕ '} ${item.ref}</strong><br/>
-            ${item.exp[currentLang]}
-          </div>`;
+          expHtml = `<div class="explanation"><strong>${detail.correct ? '✓ ' : '✕ '} ${item.ref}</strong><br/>${item.exp[currentLang]}</div>`;
         }
-
         const choicesHtml = item.choices[currentLang].map((txt, cIdx) => {
           let cls = 'choice';
           if (submittedResult) {
             if (cIdx === item.ans) cls += ' correct-choice';
             else if (picked === cIdx && cIdx !== item.ans) cls += ' wrong-choice';
           }
-          return `<label class="${cls}">
-            <input type="radio" name="q_${item.id}" value="${cIdx}" ${picked === cIdx ? 'checked' : ''} onchange="onChoiceChange()" />
-            <span><strong>${letters[cIdx]}</strong> ${txt}</span>
-          </label>`;
+          return `<label class="${cls}"><input type="radio" name="q_${item.id}" value="${cIdx}" ${picked === cIdx ? 'checked' : ''} onchange="onChoiceChange()" /><span><strong>${letters[cIdx]}</strong> ${txt}</span></label>`;
         }).join('');
-
-        return `<div class="q-card">
-          <div class="q-top">
-            <span class="q-cat">${currentLang === 'th' ? 'ข้อที่' : 'Q'} ${item.id} • ${item.cat[currentLang]}</span>
-            <span class="q-status ${isDone ? 'done' : ''}">${isDone ? t.selected : t.unselected}</span>
-          </div>
-          <div class="q-title">${item.q[currentLang]}</div>
-          ${choicesHtml}
-          ${expHtml}
-        </div>`;
+        return `<div class="q-card"><div class="q-top"><span class="q-cat">${currentLang === 'th' ? 'ข้อที่' : 'Q'} ${item.id} • ${item.cat[currentLang]}</span><span class="q-status ${isDone ? 'done' : ''}">${isDone ? t.selected : t.unselected}</span></div><div class="q-title">${item.q[currentLang]}</div>${choicesHtml}${expHtml}</div>`;
       }).join('');
     }
 
@@ -1205,11 +859,15 @@ function renderHistory(rows = []) {
 
     async function submitExam() {
       const t = I18N[currentLang];
+      const submitBtn = document.getElementById('btnSubmitExam');
       const answers = getSelectedAnswers();
       if (Object.keys(answers).length < QUESTIONS.length) {
-        alert(t.errIncomplete);
+        showToast(t.errIncomplete, true);
         return;
       }
+
+      submitBtn.disabled = true;
+      autoEmailSent = false;
 
       const letters = currentLang === 'th' ? ['ก.', 'ข.', 'ค.', 'ง.'] : ['A.', 'B.', 'C.', 'D.'];
       let score = 0;
@@ -1217,30 +875,13 @@ function renderHistory(rows = []) {
         const picked = answers[item.id];
         const correct = picked === item.ans;
         if (correct) score += 1;
-        return {
-          id: item.id,
-          correct,
-          pickedLetter: letters[picked],
-          ansLetter: letters[item.ans]
-        };
+        return { id: item.id, correct, pickedLetter: letters[picked], ansLetter: letters[item.ans] };
       });
 
       const passed = score >= 8;
       const attemptNo = (candidate.attemptCount || 0) + 1;
       const timestamp = new Date().toLocaleString('th-TH', { timeZone: 'Asia/Bangkok' });
       const statusSheet = passed ? 'PASS (ผ่าน)' : 'FAIL (ไม่ผ่าน)';
-
-      const payload = {
-        action: 'submit',
-        timestamp,
-        docCode: DOC_CODE,
-        employeeId: candidate.employeeId,
-        name: candidate.name,
-        department: candidate.department,
-        score,
-        total: QUESTIONS.length,
-        status: statusSheet
-      };
 
       const newEntry = {
         timestamp,
@@ -1251,34 +892,50 @@ function renderHistory(rows = []) {
         status: statusSheet,
         attempt: attemptNo
       };
+
+      // อัปเดตหน้าจอและแจ้งเตือนทันที (ไม่ต้องรอ Network)
       saveLocalHistory(newEntry);
-
-      let savedRemote = false;
-      if (APPS_SCRIPT_URL && !APPS_SCRIPT_URL.startsWith('REPLACE_')) {
-        try {
-          await fetch(APPS_SCRIPT_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          savedRemote = true;
-        } catch (err) {
-          console.warn('POST to Google Sheet failed:', err);
-        }
-      }
-
       candidate.attemptCount = attemptNo;
       lastHistoryRows = [newEntry, ...lastHistoryRows];
       renderHistory(lastHistoryRows);
       submittedResult = { score, passed, attemptNo, timestamp, details };
-
       renderQuestions();
       updateQuizHeader();
       buildSummaryText(submittedResult);
-      document.getElementById('summarySection').classList.remove('hidden');
-      document.getElementById('summarySection').scrollIntoView({ behavior: 'smooth' });
-      alert(savedRemote ? t.savedSheet : t.savedLocal);
+
+      const summarySection = document.getElementById('summarySection');
+      summarySection.classList.remove('hidden');
+      summarySection.scrollIntoView({ behavior: 'smooth' });
+      showToast(t.emailSent);
+      submitBtn.disabled = false;
+
+      // ส่งบันทึก + อีเมลในคำขอเดียวเบื้องหลัง
+      if (APPS_SCRIPT_URL && !APPS_SCRIPT_URL.startsWith('REPLACE_')) {
+        const summaryText = document.getElementById('summaryText').value || '';
+        autoEmailSent = true;
+        fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'submit',
+            sendEmail: true,
+            timestamp,
+            docCode: DOC_CODE,
+            employeeId: candidate.employeeId,
+            name: candidate.name,
+            department: candidate.department,
+            score,
+            total: QUESTIONS.length,
+            status: statusSheet,
+            attemptNo,
+            summaryText
+          })
+        }).catch(err => {
+          autoEmailSent = false;
+          console.warn('Background submit/email failed:', err);
+        });
+      }
     }
 
     function buildSummaryText(res) {
@@ -1313,17 +970,18 @@ function renderHistory(rows = []) {
     }
 
     function syncPrintSummary() {
-      document.getElementById('summaryPrintText').textContent =
-        document.getElementById('summaryText').value || '';
+      document.getElementById('summaryPrintText').textContent = document.getElementById('summaryText').value || '';
     }
 
-    async function sendEmailViaSystem() {
+    async function sendEmailViaSystem({ silent = false, auto = false } = {}) {
       const t = I18N[currentLang];
       const summaryText = document.getElementById('summaryText').value || '';
+
       if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.startsWith('REPLACE_')) {
-        alert(t.emailNeedUrl);
+        if (!silent) showToast(t.emailNeedUrl, true);
         return;
       }
+      if (auto && autoEmailSent) return;
 
       try {
         await fetch(APPS_SCRIPT_URL, {
@@ -1342,22 +1000,23 @@ function renderHistory(rows = []) {
             summaryText
           })
         });
-        alert(t.emailSent);
+        autoEmailSent = true;
+        if (!silent) showToast(t.emailSent);
       } catch (err) {
         console.error(err);
-        alert(t.emailFailed);
+        if (!silent) showToast(t.emailFailed, true);
       }
     }
 
-    
     function copySummary() {
       const text = document.getElementById('summaryText').value || '';
       navigator.clipboard?.writeText(text);
-      alert(I18N[currentLang].copied);
+      showToast(I18N[currentLang].copied);
     }
 
     function retakeExam() {
       submittedResult = null;
+      autoEmailSent = false;
       document.getElementById('summarySection').classList.add('hidden');
       document.querySelectorAll('input[type="radio"]').forEach(el => { el.checked = false; });
       renderQuestions();
@@ -1366,6 +1025,7 @@ function renderHistory(rows = []) {
     }
 
     // Init
+    renderDepartmentOptions(currentLang);
     applyI18n();
     renderHistory([]);
     if ('serviceWorker' in navigator) {
@@ -1375,4 +1035,4 @@ function renderHistory(rows = []) {
     }
   </script>
 </body>
-
+</html>
