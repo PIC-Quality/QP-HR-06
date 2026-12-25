@@ -504,12 +504,14 @@
             <div style="overflow-x:auto;">
               <table class="history-table">
                 <thead>
-                  <tr>
-                    <th id="thTime"></th>
-                                    <th id="thAttempt">Attempt / ผู้สอบ</th>
-                                    <th id="thScore"></th>
-                                    <th id="thStatus"></th>
-                  </tr>
+  <tr>
+    <th id="thTime"></th>
+    <th id="thExaminee"></th>
+    <th id="thScore"></th>
+    <th id="thStatus"></th>
+    <th id="thAttempt"></th>
+  </tr>
+</thead>
                 </thead>
                 <tbody id="histBody"></tbody>
               </table>
@@ -612,8 +614,10 @@
         sigApprover: 'ผู้อนุมัติ',
         histHeading: 'ประวัติการทำข้อสอบ & จำนวนครั้ง (Attempt Count)',
         thTime: 'วัน-เวลา',
-        thScore: 'คะแนน',
-        thStatus: 'ผลการประเมิน',
+thExaminee: 'ชื่อผู้สอบ',
+thScore: 'คะแนน',
+thStatus: 'ผลการประเมิน',
+thAttempt: 'ครั้งที่',
         unselected: 'ยังไม่ได้เลือก',
         selected: 'เลือกแล้ว',
         answered: 'ตอบแล้ว',
@@ -658,9 +662,11 @@
         sigApprover: 'Approved by',
         histHeading: 'Attempt Count & Exam History',
         thTime: 'Timestamp',
-        thScore: 'Score',
-        thStatus: 'Status',
-        unselected: 'Not selected',
+thExaminee: 'Examinee',
+thScore: 'Score',
+thStatus: 'Status',
+thAttempt: 'Attempt',
+unselected: 'Not selected',
         selected: 'Selected',
         answered: 'Answered',
         btnSubmit: 'Submit & Grade Exam',
@@ -911,9 +917,11 @@
       document.getElementById('sigCheckerLbl').textContent = t.sigChecker;
       document.getElementById('sigApproverLbl').textContent = t.sigApprover;
       document.getElementById('histHeading').textContent = t.histHeading;
-      document.getElementById('thTime').textContent = t.thTime;
-      document.getElementById('thScore').textContent = t.thScore;
-      document.getElementById('thStatus').textContent = t.thStatus;
+     document.getElementById('thTime').textContent = t.thTime;
+document.getElementById('thExaminee').textContent = t.thExaminee;
+document.getElementById('thScore').textContent = t.thScore;
+document.getElementById('thStatus').textContent = t.thStatus;
+document.getElementById('thAttempt').textContent = t.thAttempt;
       document.getElementById('btnSubmitExam').textContent = t.btnSubmit;
       document.getElementById('btnSendHtmlEmail').textContent = t.btnSendHtmlEmail;
       document.getElementById('btnCopySummary').textContent = t.btnCopy;
