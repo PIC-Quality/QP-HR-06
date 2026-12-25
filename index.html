@@ -39,16 +39,12 @@
         linear-gradient(180deg, #eef4f9 0%, var(--bg) 100%);
       min-height: 100vh;
     }
-/* คอลัมน์ที่ 4 = ผลการประเมิน, คอลัมน์ที่ 5 = ครั้งที่ */
-#historyTable th:nth-child(4),
-#historyTable td:nth-child(4) {
-  text-align: center;
-  white-space: nowrap;
-}
-
-#historyTable th:nth-child(5),
-#historyTable td:nth-child(5) {
-  text-align: center;
+/* บังคับจัดกึ่งกลางคอลัมน์ที่ 5 (ครั้งที่) และคอลัมน์สุดท้าย */
+table th:nth-child(5),
+table td:nth-child(5),
+table th:last-child,
+table td:last-child {
+  text-align: center !important;
   white-space: nowrap;
 }
     
