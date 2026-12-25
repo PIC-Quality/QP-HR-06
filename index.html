@@ -1068,12 +1068,12 @@ function renderHistory(rows = []) {
     const attemptLabel = currentLang === 'th' ? `ครั้งที่ ${attemptNo}` : `#${attemptNo}`;
 
     return `<tr>
-      <td>${timeText}</td>
-      <td>${personName} (#${attemptNo})</td>
-      <td>${scoreText}</td>
-      <td><span class="badge ${passed ? 'badge-pass' : 'badge-fail'}">${passed ? t.passText : t.failText}</span></td>
-      <td>${attemptLabel}</td>
-    </tr>`;
+  <td>${timeText}</td>
+  <td>${personName}</td>
+  <td>${scoreText}</td>
+  <td><span class="badge ${passed ? 'badge-pass' : 'badge-fail'}">${passed ? t.passText : t.failText}</span></td>
+  <td>${attemptNo}</td>
+</tr>`;
   }).join('');
 }
 
