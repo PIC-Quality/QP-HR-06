@@ -39,7 +39,19 @@
         linear-gradient(180deg, #eef4f9 0%, var(--bg) 100%);
       min-height: 100vh;
     }
+/* คอลัมน์ที่ 4 = ผลการประเมิน, คอลัมน์ที่ 5 = ครั้งที่ */
+#historyTable th:nth-child(4),
+#historyTable td:nth-child(4) {
+  text-align: center;
+  white-space: nowrap;
+}
 
+#historyTable th:nth-child(5),
+#historyTable td:nth-child(5) {
+  text-align: center;
+  white-space: nowrap;
+}
+    
     /* Top Bar */
     .topbar {
       position: sticky;
@@ -639,8 +651,8 @@ thAttempt: 'ครั้งที่',
         btnPrint: 'พิมพ์ / บันทึกเป็น PDF',
         btnRetake: 'ทำแบบทดสอบใหม่อีกครั้ง',
         summaryHint: 'ปลายทาง: quality@phuketinter.com — ตรวจสอบหรือแก้ไขข้อความก่อนกดส่งอีเมลพร้อมโลโก้ได้',
-        passText: 'ผ่านเกณฑ์ (PASS)',
-        failText: 'ไม่ผ่านเกณฑ์ (FAIL)',
+        passText: 'ผ่านเกณฑ์',
+        failText: 'ไม่ผ่านเกณฑ์',
         errReq: 'กรุณากรอก รหัสพนักงาน ชื่อ-นามสกุล และแผนกให้ครบถ้วน',
         errIncomplete: 'กรุณาตอบคำถามให้ครบทั้ง 10 ข้อก่อนส่งคำตอบ',
         copied: 'คัดลอกข้อความสรุปผลเรียบร้อยแล้ว',
@@ -1041,6 +1053,17 @@ document.getElementById('thAttempt').textContent = t.thAttempt;
     return `${dd}/${mm}/${yyyyBE} ${m[4]}`;
   }
   return cleaned || '-';
+}
+function formatStatusLabel(row) {
+  const isPass =
+    row.passed === true ||
+    /pass|ผ่าน/i.test(String(row.status || ''));
+
+  const lang = typeof currentLang !== 'undefined' ? currentLang : 'th';
+  if (lang === 'en') {
+    return isPass ? 'PASS' : 'FAIL';
+  }
+  return isPass ? 'ผ่านเกณฑ์' : 'ไม่ผ่านเกณฑ์';
 }
 
 function renderHistory(rows = []) {
