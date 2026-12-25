@@ -184,6 +184,11 @@
       color: var(--primary);
       width: 42%;
     }
+.meta-table td:last-child {
+  text-align: right;
+  white-space: nowrap;
+  padding-left: 12px;
+}
 
     .signatories {
       display: grid;
@@ -637,7 +642,7 @@ thAttempt: 'ครั้งที่',
         errIncomplete: 'กรุณาตอบคำถามให้ครบทั้ง 10 ข้อก่อนส่งคำตอบ',
         copied: 'คัดลอกข้อความสรุปผลเรียบร้อยแล้ว',
         savedLocal: 'บันทึกข้อมูลในเครื่องเรียบร้อย (ตั้งค่า APPS_SCRIPT_URL เพื่อบันทึกลง Google Sheet ชีต HR)',
-        savedSheet: 'บันทึกคะแนนลง Google Sheet (ชีต HR) เรียบร้อยแล้ว',
+        savedSheet: 'บันทึกคะแนนลงเรียบร้อยแล้ว!',
         emailSent: 'ส่งอีเมลไปยัง quality@phuketinter.com เรียบร้อยแล้ว',
         emailNeedUrl: 'กรุณาตั้งค่า APPS_SCRIPT_URL ก่อนใช้งานปุ่มส่งอีเมลพร้อมโลโก้',
         emailFailed: 'ส่งอีเมลไม่สำเร็จ กรุณาลองอีกครั้ง'
@@ -685,7 +690,7 @@ unselected: 'Not selected',
         errIncomplete: 'Please answer all 10 questions before submitting.',
         copied: 'Summary copied to clipboard.',
         savedLocal: 'Saved locally (configure APPS_SCRIPT_URL to write to Google Sheet HR).',
-        savedSheet: 'Score saved to Google Sheet (HR sheet).',
+        savedSheet: 'score saved already!.',
         emailSent: 'HTML email with logo sent to quality@phuketinter.com.',
         emailNeedUrl: 'Please configure APPS_SCRIPT_URL to use the HTML email button.',
         emailFailed: 'Failed to send email. Please try again.'
